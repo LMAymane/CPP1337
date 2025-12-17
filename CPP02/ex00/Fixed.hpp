@@ -7,15 +7,15 @@
 class Fixed
 {
     private:
-        int x;
-        static int i;
+        int _value;
+        const static int _fractionalBits = 8;
     public:
         Fixed();
         ~Fixed();
         Fixed(const Fixed& p);
-        void operator=(const Fixed& p);
-        int get_value(void);
-
+        Fixed& operator=(const Fixed& p);
+        void setRawBits(int const raw);
+        int getRawBits(void) const;
 };
 
 #endif

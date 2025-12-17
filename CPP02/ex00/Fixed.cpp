@@ -3,7 +3,7 @@
 Fixed::Fixed()
 {
     std::cout << "Default constructor called" << std::endl;
-    x = 0;
+    _value = 0;
 }
 
 Fixed::~Fixed()
@@ -13,16 +13,23 @@ Fixed::~Fixed()
 
 Fixed::Fixed(const Fixed& p)
 {
-    (void)p;
     std::cout << "Copy constructor called" << std::endl;
-    this->x = 1000;
+    *this = p;
 }
 
-void Fixed::operator=(const Fixed& p){
-    std::cout << "Copy assignment called" << std::endl;
-    x = p.x + 40;
+Fixed& Fixed::operator=(const Fixed& p){
+    std::cout << "Copy assignment operator called" << std::endl;
+    if (this != &p)
+        setRawBits(p.getRawBits());
+    return *this;
 }
 
-int Fixed::get_value(void){
-    return x;
+int Fixed::getRawBits(void) const{
+    std::cout << "getRawBits member function called" << std::endl;
+    return _value;
+}
+
+void Fixed::setRawBits(int const raw)
+{
+    _value = raw;
 }
