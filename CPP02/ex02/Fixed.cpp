@@ -2,30 +2,26 @@
 
 Fixed::Fixed()
 {
-    std::cout << "Default constructor called" << std::endl;
     _value = 0;
 }
 
 Fixed::~Fixed()
 {
-    std::cout << "Destructor called" << std::endl;
+
 }
 
 Fixed::Fixed(const Fixed& p)
 {
-    std::cout << "Copy constructor called" << std::endl;
     *this = p;
 }
 
 Fixed::Fixed(const int value)
 {
-    std::cout << "Int constructor called" << std::endl;
     _value = value << _fractionalBits;
 }
 
 Fixed::Fixed(const float value)
 {
-    std::cout << "Float constructor called" << std::endl;
     _value = roundf(value * 256);
 }
 
@@ -40,7 +36,6 @@ int Fixed::toInt(void) const
 }
 
 Fixed& Fixed::operator=(const Fixed& p){
-    std::cout << "Copy assignment operator called" << std::endl;
     if (this != &p)
         setRawBits(p.getRawBits());
     return *this;
@@ -137,6 +132,36 @@ Fixed Fixed::operator--(int)
     Fixed tmp(*this);
     this->_value--;
     return (tmp);
+}
+
+Fixed& Fixed::min(Fixed& value1, Fixed& value2){
+    if (value1 < value2)
+        return (value1);
+    else
+        return (value2);
+}
+
+Fixed& Fixed::max(Fixed& value1, Fixed& value2){
+    if (value1 > value2)
+        return (value1);
+    else
+        return (value2);
+}
+
+const Fixed& Fixed::min(const Fixed& value1, const Fixed& value2)
+{
+    if (value1 < value2)
+        return (value1);
+    else
+        return (value2);
+}
+
+const Fixed& Fixed::max(const Fixed& value1, const Fixed& value2)
+{
+    if (value1 > value2)
+        return (value1);
+    else
+        return (value2);
 }
 
 std::ostream& operator<<(std::ostream &obj, Fixed const &p)
