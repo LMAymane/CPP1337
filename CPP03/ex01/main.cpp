@@ -1,31 +1,19 @@
-#include "ClapTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main()
 {
-    std::cout << "--- TEST 1: Constructors & Basics ---" << std::endl;
-    ClapTrap a("Alice");
-    ClapTrap b("Bob");
-
-    a.attack("Bob");
-    b.takeDamage(0);
-    b.beRepaired(5);
-
-    std::cout << "\n--- TEST 2: Energy Depletion ---" << std::endl;
-    ClapTrap c("Spammer");
+    std::cout << "--- TEST 1: Construction Chain ---" << std::endl;
+    ScavTrap a("Guardian");
     
-    for (int i = 0; i < 11; i++)
-        c.attack("Dummy");
+    std::cout << "\n--- TEST 2: ScavTrap Specifics (Stats & Ability) ---" << std::endl;
+    a.attack("Intruder"); 
     
-    c.beRepaired(5);
+    a.guardGate();
 
-    std::cout << "\n--- TEST 3: Health Depletion ---" << std::endl;
-    ClapTrap d("Victim");
-    d.takeDamage(9);
-    d.beRepaired(1);
-    d.takeDamage(100);
-    d.attack("Zombie");
-    d.beRepaired(50);
+    std::cout << "\n--- TEST 3: Inherited Functions ---" << std::endl;
+    a.takeDamage(50);
+    a.beRepaired(20);
 
-    std::cout << "\n--- DESTRUCTORS ---" << std::endl;
+    std::cout << "\n--- TEST 4: Destruction Chain ---" << std::endl;
     return 0;
 }

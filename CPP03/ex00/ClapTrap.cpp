@@ -73,7 +73,7 @@ void ClapTrap::takeDamage(unsigned int amount)
 
 void ClapTrap::beRepaired(unsigned int amount)
 {
-	if (_energyPoints > 0 && _hitPoints > 0 && (_hitPoints + amount <= 10))
+	if (_energyPoints > 0 && _hitPoints > 0)
 	{
 		_hitPoints += amount;
 		std::cout << "ClapTrap " << _name << " repair itself with " << amount << " hit point. Total hit points after repair = " << _hitPoints << std::endl;
