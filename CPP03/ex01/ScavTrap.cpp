@@ -7,7 +7,7 @@ ScavTrap::ScavTrap()
 	_hitPoints = 100;
 	_energyPoints = 50;
 	_attackDamage = 20;
-	_is_gardGate = 0;
+	_is_guardGate = 0;
 }
 
 ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
@@ -17,7 +17,7 @@ ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
 	_hitPoints = 100;
 	_energyPoints = 50;
 	_attackDamage = 20;
-	_is_gardGate = 0;
+	_is_guardGate = 0;
 }
 
 ScavTrap::ScavTrap(const ScavTrap& obj)
@@ -59,14 +59,14 @@ void ScavTrap::attack(const std::string& target)
 
 void ScavTrap::guardGate()
 {
-	if (!_is_gardGate)
+	if (!_is_guardGate)
 	{
 		std::cout << "ScavTrap " << _name << " is now in Gate keeper mode." << std::endl;
-		_is_gardGate = 1;
+		_is_guardGate = 1;
 	}
 	else 
 	{
 		std::cout << "ScavTrap " << _name << " Gate keeper mode off." << std::endl;
-		_is_gardGate = 0;
+		_is_guardGate = 0;
 	}
 }

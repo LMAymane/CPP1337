@@ -7,7 +7,7 @@
 
 class ScavTrap : public ClapTrap{
 	private:
-		int _is_gardGate;
+		int _is_guardGate;
 	public:
 		ScavTrap();
 		ScavTrap(std::string name);
