@@ -27,17 +27,3 @@ Brain& Brain::operator=(const Brain& obj)
 	}
 	return *this;
 }
-
-void Brain::setIdeas(int i, std::string idea)
-{
-	if (i >= 0 && i < 100)
-		ideas[i] = idea;
-}
-
-std::string Brain::getIdeas(int i) const
-{
-	if (i >= 0 && i < 100)
-		return ideas[i];
-	else
-		return NULL;
-}

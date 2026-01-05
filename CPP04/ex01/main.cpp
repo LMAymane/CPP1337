@@ -7,7 +7,7 @@
 int main()
 {
     std::cout << "---- 1. ARRAY TEST (Subject Requirement) ----" << std::endl;
-    const int count = 4; // Use a small number like 4 or 10
+    const int count = 4;
     Animal* animals[count];
 
     for (int i = 0; i < count / 2; i++)
@@ -18,16 +18,11 @@ int main()
 
     std::cout << "\n[DELETING ARRAY]..." << std::endl;
     for (int i = 0; i < count; i++)
-        delete animals[i]; // MUST print Brain destroyed message
+        delete animals[i];
 
     std::cout << "\n---- 2. DEEP COPY TEST ----" << std::endl;
     Dog basic;
-    // You might need to make _brain public or add a setIdea() method 
-    // to truly test this, but let's see if the pointer addresses differ.
-    
-    {
-        Dog tmp = basic; // Calls Copy Constructor
-    } // tmp dies here. "Brain destroyed" should print.
+    Dog tmp = basic;
 
     std::cout << "Basic is still alive?" << std::endl;
     

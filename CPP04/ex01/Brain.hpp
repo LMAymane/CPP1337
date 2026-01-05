@@ -12,8 +12,6 @@ class Brain{
 		Brain(const Brain& obj);
 		virtual ~Brain();
 		Brain& operator=(const Brain& obj);
-		void setIdeas(int i, std::string idea);
-		std::string getIdeas(int i) const;
 };
 
 #endif
