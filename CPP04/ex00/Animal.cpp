@@ -25,7 +25,7 @@ Animal& Animal::operator=(const Animal& obj)
 
 void Animal::makeSound() const
 {	
-	std::cout << "Make no sound !!" << std::endl;
+	std::cout << "Animal Make no sound !!" << std::endl;
 }
 
 std::string Animal::getType() const

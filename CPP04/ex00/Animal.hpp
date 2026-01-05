@@ -9,9 +9,9 @@ class Animal{
 		std::string type;
 	public:
 		Animal();
-		~Animal();
 		Animal(std::string Type);
-		Animal(const Animal& obj);
+		Animal(const Animal &obj);
+		virtual ~Animal();
 		Animal& operator=(const Animal& obj);
 		virtual void makeSound() const;
 		std::string getType() const;
