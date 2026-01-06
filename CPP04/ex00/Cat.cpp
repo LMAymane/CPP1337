@@ -25,5 +25,5 @@ Cat& Cat::operator=(const Cat& obj)
 
 void Cat::makeSound() const
 {
-	std::cout << "Meeeewoooo" << std::endl;
+	std::cout << "Meeeewoooo !!" << std::endl;
 }

@@ -14,7 +14,7 @@ Cat::~Cat(){
 Cat::Cat(const Cat& obj)
 {
 	std::cout << "Cat Copy constructor called" << std::endl;
-	_brain = new Brain();
+	_brain = NULL;
 	*this = obj;
 }
 
@@ -24,6 +24,8 @@ Cat& Cat::operator=(const Cat& obj)
 	if (this != &obj)
 	{
 		type = obj.type;
+		delete _brain;
+		_brain = new Brain();
 		*_brain = *obj._brain;
 	}
 	return *this;
@@ -31,5 +33,5 @@ Cat& Cat::operator=(const Cat& obj)
 
 void Cat::makeSound() const
 {
-	std::cout << "Meeeewoooo" << std::endl;
+	std::cout << "Meeeewoooo !!" << std::endl;
 }

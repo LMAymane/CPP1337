@@ -14,7 +14,7 @@ Dog::~Dog(){
 Dog::Dog(const Dog& obj)
 {
 	std::cout << "Dog Copy constructor called" << std::endl;
-	_brain = new Brain();
+	_brain = NULL;
 	*this = obj;
 }
 
@@ -24,6 +24,8 @@ Dog& Dog::operator=(const Dog& obj)
 	if (this != &obj)
 	{
 		type = obj.type;
+		delete _brain;
+		_brain = new Brain();
 		*_brain = *obj._brain;
 	}
 	return *this;
@@ -31,5 +33,5 @@ Dog& Dog::operator=(const Dog& obj)
 
 void Dog::makeSound() const
 {
-	std::cout << "Woooof" << std::endl;
+	std::cout << "Woooof !!" << std::endl;
 }

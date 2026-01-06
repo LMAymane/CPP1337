@@ -25,5 +25,5 @@ Dog& Dog::operator=(const Dog& obj)
 
 void Dog::makeSound() const
 {
-	std::cout << "Woooof" << std::endl;
+	std::cout << "Woooof !!" << std::endl;
 }
