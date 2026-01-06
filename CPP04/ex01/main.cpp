@@ -6,7 +6,7 @@
 
 int main()
 {
-    std::cout << "---- 1. ARRAY TEST (Subject Requirement) ----" << std::endl;
+    std::cout << "---- [ARRAY TEST] ----" << std::endl;
     int count = 4;
     Animal* animals[count];
 
@@ -20,11 +20,11 @@ int main()
     for (int i = 0; i < count; i++)
         delete animals[i];
 
-    std::cout << "\n---- 2. DEEP COPY TEST ----" << std::endl;
+	std::cout << "\n[DEEP COPY TEST]..." << std::endl;
     Dog basic;
     Dog tmp = basic;
 
-    std::cout << "Basic is still alive?" << std::endl;
+    std::cout << "Cleaning....." << std::endl;
     
     return 0;
 }

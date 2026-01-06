@@ -18,6 +18,7 @@ Brain::Brain(const Brain& obj)
 
 Brain& Brain::operator=(const Brain& obj)
 {
+	std::cout << "Brain Copy Assignment Called" << std::endl;
 	if (this != &obj)
 	{
 		for(int i = 0; i < 100; i++)
