@@ -7,7 +7,7 @@
 int main()
 {
     std::cout << "---- 1. ARRAY TEST (Subject Requirement) ----" << std::endl;
-    const int count = 4;
+    int count = 4;
     Animal* animals[count];
 
     for (int i = 0; i < count / 2; i++)
