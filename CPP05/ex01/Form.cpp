@@ -34,22 +34,22 @@ Form& Form::operator=(Form& obj)
     return (*this);
 }
 
-std::string Form::getName()
+std::string Form::getName() const
 {
     return (_name);
 }
 
-int Form::getGradeExec()
+int Form::getGradeExec() const
 {
     return (_reqGradeExec);
 }
 
-int Form::getGradeSign()
+int Form::getGradeSign() const
 {
     return (_reqGradeSign);
 }
 
-bool Form::getIsSigned()
+bool Form::getIsSigned() const
 {
     return (_isSigned);
 }

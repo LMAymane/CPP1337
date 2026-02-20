@@ -10,7 +10,7 @@
 int main()
 {
     // 1. Seed the random number generator (Essential for Robotomy!)
-    std::srand(std::time(NULL));
+    // std::srand(std::time(NULL));
 
     std::cout << "\n-----------------------------------------------------" << std::endl;
     std::cout << "          TEST 1: SHRUBBERY CREATION FORM" << std::endl;

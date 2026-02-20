@@ -32,8 +32,8 @@ RobotomyRequestForm& RobotomyRequestForm::operator=(RobotomyRequestForm& obj)
 
 void RobotomyRequestForm::getExecuted() const
 {
-    std::cout << "Trrrrrrrrrr...Bzzzzzzz...tzzzzzzzz" << std::endl;
     int randomNumber = std::rand() % 2;
+    std::cout << "Trrrrrrrrrr...Bzzzzzzz...tzzzzzzzz" << std::endl;
     if (randomNumber == 1)
         std::cout << _target << " has been robotomized successfully!" << std::endl;
     else

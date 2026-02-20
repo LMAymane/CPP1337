@@ -18,10 +18,10 @@ class Form
         Form(std::string Name, int reqGradeSign, int reqGradeExec);
         Form(Form& obj);
         Form& operator=(Form& obj);
-        std::string getName();
-        int getGradeSign();
-        int getGradeExec();
-        bool getIsSigned();
+        std::string getName() const;
+        int getGradeSign() const;
+        int getGradeExec() const;
+        bool getIsSigned() const;
         void beSigned(Bureaucrat& bureaucrat);
 
         class GradeTooHighException : public std::exception
