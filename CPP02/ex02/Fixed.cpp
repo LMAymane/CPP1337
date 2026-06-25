@@ -134,34 +134,36 @@ Fixed Fixed::operator--(int)
     return (tmp);
 }
 
-Fixed& Fixed::min(Fixed& value1, Fixed& value2){
-    if (value1 < value2)
-        return (value1);
-    else
-        return (value2);
+Fixed& Fixed::min(Fixed& value1, Fixed& value2)
+{
+	if (value1 < value2)
+		return value1;
+	else
+		return value2;
 }
 
-Fixed& Fixed::max(Fixed& value1, Fixed& value2){
-    if (value1 > value2)
-        return (value1);
-    else
-        return (value2);
+Fixed& Fixed::max(Fixed& value1, Fixed& value2)
+{
+	if (value1 > value2)
+		return value1;
+	else
+		return value2;
 }
 
 const Fixed& Fixed::min(const Fixed& value1, const Fixed& value2)
 {
-    if (value1 < value2)
-        return (value1);
-    else
-        return (value2);
+	if (value1 < value2)
+		return value1;
+	else
+		return value2;
 }
 
 const Fixed& Fixed::max(const Fixed& value1, const Fixed& value2)
 {
-    if (value1 > value2)
-        return (value1);
-    else
-        return (value2);
+	if (value1 > value2)
+		return value1;
+	else
+		return value2;
 }
 
 std::ostream& operator<<(std::ostream &obj, Fixed const &p)
