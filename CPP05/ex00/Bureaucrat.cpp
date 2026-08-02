@@ -11,7 +11,7 @@ Bureaucrat::Bureaucrat(const std::string name, int grade) : _name(name)
     _grade = grade;
     if (_grade < 1)
 		throw (Bureaucrat::GradeTooHighException());
-	else if (_grade > 150)
+	if (_grade > 150)
 		throw (Bureaucrat::GradeTooLowException());
 
 }
