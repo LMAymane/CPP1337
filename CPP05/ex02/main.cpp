@@ -1,6 +1,4 @@
 #include <iostream>
-#include <cstdlib> // For rand(), srand()
-#include <ctime>   // For time()
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 #include "ShrubberyCreationForm.hpp"
@@ -9,29 +7,25 @@
 
 int main()
 {
-    // 1. Seed the random number generator (Essential for Robotomy!)
-    // std::srand(std::time(NULL));
-
     std::cout << "\n-----------------------------------------------------" << std::endl;
     std::cout << "          TEST 1: SHRUBBERY CREATION FORM" << std::endl;
     std::cout << "          (Sign: 145, Exec: 137)" << std::endl;
     std::cout << "-----------------------------------------------------" << std::endl;
     
     try {
-        Bureaucrat gardener("Gardener", 130); // High enough to sign & exec
+        Bureaucrat gardener("Gardener", 130);
         ShrubberyCreationForm bush("Home");
 
         std::cout << gardener << std::endl;
         std::cout << bush << std::endl;
 
         gardener.signForm(bush);
-        gardener.executeForm(bush); 
+        gardener.executeForm(bush);
         std::cout << "--> [CHECK]: A file named 'Home_shrubbery' should exist now." << std::endl;
     }
     catch (std::exception &e) {
         std::cout << "Exception: " << e.what() << std::endl;
     }
-
 
     std::cout << "\n-----------------------------------------------------" << std::endl;
     std::cout << "          TEST 2: ROBOTOMY REQUEST FORM" << std::endl;
@@ -39,7 +33,7 @@ int main()
     std::cout << "-----------------------------------------------------" << std::endl;
 
     try {
-        Bureaucrat tech("TechBro", 40); // High enough
+        Bureaucrat tech("TechBro", 40);
         RobotomyRequestForm robot("Bender");
 
         std::cout << tech << std::endl;
@@ -64,7 +58,7 @@ int main()
     std::cout << "-----------------------------------------------------" << std::endl;
 
     try {
-        Bureaucrat president("Zaphod", 4); // Very high rank
+        Bureaucrat president("Zaphod", 4);
         PresidentialPardonForm mercy("Arthur Dent");
 
         std::cout << president << std::endl;
@@ -77,32 +71,29 @@ int main()
         std::cout << "Exception: " << e.what() << std::endl;
     }
 
-
     std::cout << "\n-----------------------------------------------------" << std::endl;
     std::cout << "          TEST 4: FAILURE CASES (Exceptions)" << std::endl;
     std::cout << "-----------------------------------------------------" << std::endl;
 
-    // Case A: Unsigned Form
     try {
         std::cout << "\n[A] Attempting to execute unsigned form:" << std::endl;
         Bureaucrat boss("Boss", 1);
         ShrubberyCreationForm unsignedForm("Target");
 
-        boss.executeForm(unsignedForm); // Should FAIL (Not Signed)
+        boss.executeForm(unsignedForm);
     }
     catch (std::exception &e) {
         std::cout << "Expected Exception: " << e.what() << std::endl;
     }
 
-    // Case B: Grade too low to Execute
     try {
         std::cout << "\n[B] Attempting to execute with low grade:" << std::endl;
-        Bureaucrat intern("Intern", 140); // Can Sign (145) but NOT Execute (137)
+        Bureaucrat intern("Intern", 140);
         ShrubberyCreationForm hardWork("Garden");
 
-        intern.signForm(hardWork); // Success
+        intern.signForm(hardWork);
         std::cout << "Signed successfully. Now executing..." << std::endl;
-        intern.executeForm(hardWork); // Should FAIL (Grade too low)
+        intern.executeForm(hardWork);
     }
     catch (std::exception &e) {
         std::cout << "Expected Exception: " << e.what() << std::endl;

@@ -6,14 +6,12 @@ Bureaucrat::Bureaucrat() : _name("Default"), _grade(150)
 
 Bureaucrat::~Bureaucrat(){}
 
-Bureaucrat::Bureaucrat(const std::string name, int grade) : _name(name)
+Bureaucrat::Bureaucrat(const std::string name, int grade) : _name(name), _grade(grade)
 {
-    _grade = grade;
     if (_grade < 1)
 		throw (Bureaucrat::GradeTooHighException());
 	else if (_grade > 150)
 		throw (Bureaucrat::GradeTooLowException());
-
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat& obj)

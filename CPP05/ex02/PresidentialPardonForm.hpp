@@ -14,7 +14,6 @@ class PresidentialPardonForm : public AForm
         PresidentialPardonForm(PresidentialPardonForm& obj);
         PresidentialPardonForm& operator=(PresidentialPardonForm& obj);
         void getExecuted() const;
-        
 };
 
 #endif

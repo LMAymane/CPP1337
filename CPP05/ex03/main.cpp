@@ -11,11 +11,9 @@ int main() {
     AForm* failForm;
 
     try {
-        // This should work
-        rrf = someRandomIntern.makeForm("RobotomyRequestForm", "Bender");
-        delete rrf; // Don't forget to free the allocated memory!
+        rrf = someRandomIntern.makeForm("RobotomyRequestForm", "Bender"); 
+        delete rrf;
 
-        // This should throw your custom error
         failForm = someRandomIntern.makeForm("PizzaRequestForm", "Me");
         delete failForm;
     }

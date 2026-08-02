@@ -12,7 +12,7 @@ int main()
     }
 
     try {
-        Form f2("Useless Form", 151, 50);
+        Form f2("Invalid Form", 151, 50);
     }
     catch (std::exception &e) {
         std::cerr << "Exception caught: " << e.what() << std::endl;
