@@ -1,5 +1,6 @@
 #include "ScalarConverter.hpp"
 
+
 ScalarConverter::ScalarConverter(){}
 
 ScalarConverter::~ScalarConverter(){}
@@ -15,7 +16,7 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj)
 
 bool isValidInput(const std::string& str)
 {
-
+    return (isChar(str) || isInt(str) || isFloat(str) || isDouble(str));
 }
 
 bool PseudoLiteral(const std::string& str)
@@ -52,7 +53,7 @@ void TypeInt(bool val, int n)
 void TypeFloat(bool val, float n)
 {
 	if (val)
-		std::cout << "float: " << n << std::endl;
+		std::cout << "float: " << std::setprecision(1) << std::fixed << n << std::endl;
 	else
 		std::cout << "float: impossible" << std::endl;
 }
@@ -69,7 +70,67 @@ void handlePseudoLiteral(const std::string& val)
 {
 	TypeChar(false, 'r');
 	TypeInt(false, 1337);
-	
+	if (val == "-inf" || val == "-inff"){
+        std::cout << "float: " << "-inff" << std::endl;
+        std::cout << "double: " << "-inf" << std::endl;
+    }
+    else if (val == "+inf" || val == "+inff")
+    {
+        std::cout << "float: " << "+inff" << std::endl;
+        std::cout << "double: " << "+inf" << std::endl;  
+    }
+    else if (val == "nan" || val == "nanf")
+    {
+        std::cout << "float: " << "nanf" << std::endl;
+        std::cout << "double: " << "nan" << std::endl;  
+    }
+}
+
+bool isChar(const std::string& val)
+{
+    return (val.length() == 1 && std::isprint(val[0]) && !std::isdigit(val[0]));
+}
+
+bool isInt(const std::string& val)
+{
+    int j = 0;
+    if (val[j] == '+' || val[j] == '-')
+        j++;
+    for (int i = j; i < val.size(); i++)
+    {
+        if (!std::isdigit(val[i]))
+            return false;
+    }
+    return true;
+}
+
+bool isDouble(const std::string& val)
+{
+    bool hasDot = false;
+    size_t i = 0;
+    if (val[i] == '+' || val[i] == '-') 
+        i++;
+    while (i < val.size())
+    {
+        if (val[i] == '.') {
+            if (hasDot) 
+                return false; 
+            hasDot = true; 
+            if (i == 0)
+                return false;
+        }
+        else if (!std::isdigit(val[i])) 
+            return false;
+        i++;
+    }
+    return hasDot;
+}
+
+bool isFloat(const std::string& val)
+{
+    if (val.empty() || val.size() - 1 != 'f')
+        return false;
+    return isDouble(val.substr(0, val.size() - 1));
 }
 
 void ScalarConverter::convert(const std::string& val)
@@ -88,4 +149,17 @@ void ScalarConverter::convert(const std::string& val)
 		TypeDouble(false, 0);
 		return;
 	}
+    double x = 0;
+    if (isChar(val))
+        x = static_cast<char>(val[0]);
+    else if (isInt(val))
+        x = static_cast<double>(std::atol(val.c_str()));
+    else if (isFloat(val))
+        x = static_cast<double>(std::atof(val.c_str()));
+    else if (isDouble(val))
+        x = std::atof(val.c_str());
+    TypeChar(x >= 0 && x <= 127, x);
+    TypeInt(x >= -2147483648 && x <= 2147483647, static_cast<int>(x));
+    TypeFloat(true, static_cast<float>(x));
+    TypeDouble(true, x);
 }
