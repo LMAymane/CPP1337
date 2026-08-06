@@ -11,7 +11,54 @@ ScalarConverter::ScalarConverter(const ScalarConverter& obj){
 
 ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj)
 {
+	(void)obj;
 	return *this;
+}
+bool isChar(const std::string& val)
+{
+    return (val.length() == 1 && std::isprint(val[0]) && !std::isdigit(val[0]));
+}
+
+bool isInt(const std::string& val)
+{
+    int j = 0;
+    if (val[j] == '+' || val[j] == '-')
+        j++;
+    for (int i = j; i < (int)val.size(); i++)
+    {
+        if (!std::isdigit(val[i]))
+            return false;
+    }
+    return true;
+}
+
+bool isDouble(const std::string& val)
+{
+    bool hasDot = false;
+    size_t i = 0;
+    if (val[i] == '+' || val[i] == '-') 
+        i++;
+    while (i < val.size())
+    {
+        if (val[i] == '.') {
+            if (hasDot) 
+                return false; 
+            hasDot = true; 
+            if (i == 0)
+                return false;
+        }
+        else if (!std::isdigit(val[i])) 
+            return false;
+        i++;
+    }
+    return hasDot;
+}
+
+bool isFloat(const std::string& val)
+{
+    if (val.empty() || val[val.size() - 1] != 'f')
+        return false;
+    return isDouble(val.substr(0, val.size() - 1));
 }
 
 bool isValidInput(const std::string& str)
@@ -35,9 +82,9 @@ bool PseudoLiteral(const std::string& str)
 void TypeChar(bool val, char c)
 {
 	if (!val)
-		std::cout << "char: impossible";
+		std::cout << "char: impossible" << std::endl;
 	else if (c >= 32 && c <= 126)
-		std::cout << "char: " << c << "'" << std::endl;
+		std::cout << "char: '" << c << "'" << std::endl;
 	else
 		std::cout << "char: Non displayable" << std::endl;
 }
@@ -53,7 +100,7 @@ void TypeInt(bool val, int n)
 void TypeFloat(bool val, float n)
 {
 	if (val)
-		std::cout << "float: " << std::setprecision(1) << std::fixed << n << std::endl;
+		std::cout << "float: " << std::setprecision(1) << std::fixed << n << "f"<< std::endl;
 	else
 		std::cout << "float: impossible" << std::endl;
 }
@@ -86,53 +133,6 @@ void handlePseudoLiteral(const std::string& val)
     }
 }
 
-bool isChar(const std::string& val)
-{
-    return (val.length() == 1 && std::isprint(val[0]) && !std::isdigit(val[0]));
-}
-
-bool isInt(const std::string& val)
-{
-    int j = 0;
-    if (val[j] == '+' || val[j] == '-')
-        j++;
-    for (int i = j; i < val.size(); i++)
-    {
-        if (!std::isdigit(val[i]))
-            return false;
-    }
-    return true;
-}
-
-bool isDouble(const std::string& val)
-{
-    bool hasDot = false;
-    size_t i = 0;
-    if (val[i] == '+' || val[i] == '-') 
-        i++;
-    while (i < val.size())
-    {
-        if (val[i] == '.') {
-            if (hasDot) 
-                return false; 
-            hasDot = true; 
-            if (i == 0)
-                return false;
-        }
-        else if (!std::isdigit(val[i])) 
-            return false;
-        i++;
-    }
-    return hasDot;
-}
-
-bool isFloat(const std::string& val)
-{
-    if (val.empty() || val.size() - 1 != 'f')
-        return false;
-    return isDouble(val.substr(0, val.size() - 1));
-}
-
 void ScalarConverter::convert(const std::string& val)
 {
 	if (PseudoLiteral(val))
@@ -158,8 +158,8 @@ void ScalarConverter::convert(const std::string& val)
         x = static_cast<double>(std::atof(val.c_str()));
     else if (isDouble(val))
         x = std::atof(val.c_str());
-    TypeChar(x >= 0 && x <= 127, x);
-    TypeInt(x >= -2147483648 && x <= 2147483647, static_cast<int>(x));
+    TypeChar(x >= 0 && x <= 127, static_cast<char>(x));
+    TypeInt(x >= INT_MIN && x <= INT_MAX, static_cast<int>(x));
     TypeFloat(true, static_cast<float>(x));
     TypeDouble(true, x);
 }
