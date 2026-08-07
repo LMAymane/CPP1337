@@ -1,6 +1,5 @@
 #include "ScalarConverter.hpp"
 
-
 ScalarConverter::ScalarConverter(){}
 
 ScalarConverter::~ScalarConverter(){}
@@ -151,7 +150,7 @@ void ScalarConverter::convert(const std::string& val)
 	}
     double x = 0;
     if (isChar(val))
-        x = static_cast<char>(val[0]);
+        x = static_cast<double>(val[0]);
     else if (isInt(val))
         x = static_cast<double>(std::atol(val.c_str()));
     else if (isFloat(val))
