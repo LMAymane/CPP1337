@@ -48,3 +48,15 @@
 You are forced to use reinterpret_cast to explicitly tell the compiler:
 
     "I know a pointer and an integer have no logical relationship. Shut off your safety checks and just let me store this raw memory address as a number."
+
+### dynamic_cast :
+
+- the dynamic cast is the only cast in c++ that happens in the runtime, it designed to safely navigate class inheritance hierarchies (parent and child)
+
+- the requirement to this cast to work is the polymorphism : the base class must be polymorphic. this mean the parent class needs at least one virtual funciton. If you try to use dynamic_cast on normal, non-polymorphic classes, the compiler will instantly throw an error.
+
+- how it works ? RTTI : Because the class is polymorphic, the compiler creates a hidden map in memory called a V-Table (Virtual Table).
+
+When you write dynamic_cast<A*>(basePtr), the program actively uses CPU cycles at runtime to look at the V-Table of the object in memory and asks:
+
+    "Are you actually an 'A' object under the hood, or are you something else?"

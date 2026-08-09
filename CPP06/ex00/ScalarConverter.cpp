@@ -13,6 +13,7 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj)
 	(void)obj;
 	return *this;
 }
+
 bool isChar(const std::string& val)
 {
     return (val.length() == 1 && std::isprint(val[0]) && !std::isdigit(val[0]));
@@ -62,7 +63,7 @@ bool isFloat(const std::string& val)
 
 bool isValidInput(const std::string& str)
 {
-    return (isChar(str) || isInt(str) || isFloat(str) || isDouble(str));
+    return ((str != "") && (isChar(str) || isInt(str) || isFloat(str) || isDouble(str)));
 }
 
 bool PseudoLiteral(const std::string& str)
@@ -132,33 +133,73 @@ void handlePseudoLiteral(const std::string& val)
     }
 }
 
+void printImpossible()
+{
+	TypeChar(false, 'a');
+    TypeInt(false, 0);
+    TypeFloat(false, 0);
+    TypeDouble(false, 0);
+}
+
 void ScalarConverter::convert(const std::string& val)
 {
-	if (PseudoLiteral(val))
-	{
-		handlePseudoLiteral(val);
-		return ;
-	}
+    if (PseudoLiteral(val)) {
+        handlePseudoLiteral(val);
+        return;
+    }
+    if (!isValidInput(val)) {
+        printImpossible();
+        return;
+    }
 
-	if (!isValidInput(val))
-	{
-		TypeChar(false , 'a');
-		TypeInt(false, 0);
-		TypeFloat(false, 0);
-		TypeDouble(false, 0);
-		return;
-	}
-    double x = 0;
-    if (isChar(val))
-        x = static_cast<double>(val[0]);
-    else if (isInt(val))
-        x = static_cast<double>(std::atol(val.c_str()));
-    else if (isFloat(val))
-        x = static_cast<double>(std::atof(val.c_str()));
-    else if (isDouble(val))
-        x = std::atof(val.c_str());
-    TypeChar(x >= 0 && x <= 127, static_cast<char>(x));
-    TypeInt(x >= INT_MIN && x <= INT_MAX, static_cast<int>(x));
-    TypeFloat(true, static_cast<float>(x));
-    TypeDouble(true, x);
+    if (isChar(val)) {
+        char c = val[0];
+        TypeChar(true, c);
+        TypeInt(true, static_cast<int>(c));
+        TypeFloat(true, static_cast<float>(c));
+        TypeDouble(true, static_cast<double>(c));
+    }
+    else if (isInt(val)) {
+        int i;
+        std::stringstream ss(val);
+        ss >> i;
+        
+        if (ss.fail())
+            printImpossible();
+        else {
+            TypeChar(i >= 0 && i <= 127, static_cast<char>(i));
+            TypeInt(true, i);
+            TypeFloat(true, static_cast<float>(i));
+            TypeDouble(true, static_cast<double>(i));
+        }
+    }
+    else if (isFloat(val)) {
+        float f;
+        std::string numPart = val.substr(0, val.length() - 1);
+        std::stringstream ss(numPart);
+        ss >> f;
+        
+        if (ss.fail())
+            printImpossible();
+        else {
+            TypeChar(f >= 0 && f <= 127, static_cast<char>(f));
+            TypeInt(true, static_cast<int>(f));
+            TypeFloat(true, f);
+            TypeDouble(true, static_cast<double>(f));
+        }
+    }
+    else if (isDouble(val)) {
+        double d;
+        std::stringstream ss(val);
+        ss >> d;
+        
+        if (ss.fail())
+            printImpossible();
+        else {
+            TypeChar(d >= 0 && d <= 127, static_cast<char>(d));
+            TypeInt(true, static_cast<int>(d));
+            TypeFloat(true, static_cast<float>(d));
+            TypeDouble(true, d);
+        }
+    }
 }

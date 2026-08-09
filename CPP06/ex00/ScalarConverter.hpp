@@ -6,6 +6,7 @@
 #include <iomanip>
 #include <climits>
 #include <cfloat>
+#include <sstream>
 
 class ScalarConverter
 {
