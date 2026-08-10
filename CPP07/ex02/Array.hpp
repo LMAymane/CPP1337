@@ -21,7 +21,7 @@ class Array
 		class OutOfBound : public std::exception{
 			public:
 				virtual const char* what() const throw();
-		}
+		};
 		unsigned int size() const;
 };
 
