@@ -4,15 +4,12 @@ void incArr(int& element)
 {
 	element++;
 }
-
-void printElement(int& element)
-{
-	std::cout << element << std::endl;
-}
-
 int main(){
 	int arr[] = {1, 3, 3, 7};
+	iter(arr, 4, incArr);
+	iter(arr, 4, print<int>);
 
-	::iter(arr, 4, incArr);
-	::iter(arr, 4, printElement);
+	std::string names[] = {"Hello", "World"};
+	iter(names, 2, print<std::string>);
+
 }
