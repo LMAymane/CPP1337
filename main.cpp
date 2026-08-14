@@ -1,29 +1,20 @@
 #include <iostream>
 #include <string>
-
-// int main(){
-// 	float a = 55.5;
-// 	float *ptr = &a;
-// 	std::cout << *ptr << std::endl;
-// 	int x = static_cast<int>(a);
-// 	std::cout << x << std::endl;
-// 	int* val = reinterpret_cast<int*>(ptr);
-// 	std::cout << *val << std::endl;
-// }
-
-struct Data{
-	std::string Student;
-	int Note;
-};
+#include <vector>
+#include <deque>
 
 int main(){
-	Data myData;
-    myData.Student = "Oussama";
-    myData.Note = 19;
-	Data* val = &myData;
+	std::vector<int> test(4, 1);
 
-	std::cout << val << std::endl;
-	uintptr_t ptr = reinterpret_cast<uintptr_t>(val);
-	// ptr++;
-	std::cout << ptr;
+	std::cout << *(test.begin() + 2) << std::endl;
+	std::cout << test.size() << std::endl;
+	std::cout << test.data() << std::endl;
+
+	std::deque<int> _deque;
+
+	_deque.push_back(2);
+	_deque.push_front(3);
+
+	std::cout << *_deque.begin() << std::endl;
+	std::cout << *_deque.end() << std::endl;
 }

@@ -41,7 +41,7 @@ unsigned int Span::shortestSpan(){
 	std::sort(sortedVect.begin(), sortedVect.end());
 
 	unsigned int x = 0;
-	unsigned int shortestSpan = INT_MAX;
+	unsigned int shortestSpan = 2147483647;
 	for (size_t i = 1; i < sortedVect.size(); i++)
 	{
 		x = sortedVect[i] - sortedVect[i - 1];
