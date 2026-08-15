@@ -119,7 +119,7 @@ void BitcoinExchange::processLine(const std::string& line)
     if (!isValidVal(valueStr, value))
         return ;
 
-    std::map<std::string, double>::iterator it = _data.lower_bound(dateStr);
+    std::map<std::string, double>::iterator it = _data.lower_bound(dateStr); // to uderstand
     if (it == _data.begin() && it->first != dateStr)
     {
         std::cout << "Error: date too early, no data available => " << dateStr << std::endl;
