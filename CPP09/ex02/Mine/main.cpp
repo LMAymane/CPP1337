@@ -1,22 +1,22 @@
 
-#include "PmergeMe.hpp"
-#include <iostream>
+// #include "PmergeMe.hpp"
+// #include <iostream>
 
-int main(int argc, char **argv) {
-    if (argc < 2) {
-        std::cerr << "Error: Not enough arguments." << std::endl;
-        return 1;
-    }
+// int main(int argc, char **argv) {
+//     if (argc < 2) {
+//         std::cerr << "Error: Not enough arguments." << std::endl;
+//         return 1;
+//     }
 
-    PmergeMe sorter;
+//     PmergeMe sorter;
 
-    try {
-        sorter.fillVect(argc, argv);
-        sorter.createChains();
-        sorter.printChains();
-    } catch (const std::exception& e) {
-        std::cerr << e.what() << std::endl;
-    }
+//     try {
+//         sorter.fillVect(argc, argv);
+//         sorter.createChains();
+//         sorter.printChains();
+//     } catch (const std::exception& e) {
+//         std::cerr << e.what() << std::endl;
+//     }
 
-    return 0;
-}
+//     return 0;
+// }

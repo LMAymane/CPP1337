@@ -43,7 +43,7 @@ static std::vector<size_t> generateInsertionSequence(size_t pendingSize)
     std::vector<size_t> jacob = generateJacobsthal(pendingSize);
     size_t last_jacob = 1;
 
-    for (size_t i = 2; i < jacob.size(); i++)
+    for (size_t i = 3; i < jacob.size(); i++)
     {
         size_t currJ = std::min(jacob[i], pendingSize);
 
