@@ -2,24 +2,33 @@
 #define PMERGEME_HPP
 
 #include <vector>
-#include <iostream>
-#include <sstream>
+#include <deque>
 #include <utility>
+#include <string>
+#include <iostream>
+#include <algorithm>
+#include <climits>
+#include <sys/time.h>
+#include <sstream>
 
 class PmergeMe
 {
     private:
-        std::vector<int>_digits;
-        std::vector< std::pair<int, int> > _vectorPairs;
-        int _leftOver;
-        bool _hasLeftOver;
+        std::vector<int> _vecInput;
+        std::deque<int>  _dequeInput;
+        std::vector<int> _vecSorted;
+        std::deque<int>  _dequeSorted;
+        double _vecTimeUs;
+        double _dequeTimeUs;
     public:
         PmergeMe();
         PmergeMe(const PmergeMe& obj);
         PmergeMe& operator=(const PmergeMe& obj);
         ~PmergeMe();
-        std::vector<int> startAlgo(char **elements);
-        void fillVect(int ac, char** av);
+        void fillContainers(int ac, char** av);
+        void sortVector();
+        void sortDeque();
+        void printResults() const;
 };
 
 #endif
