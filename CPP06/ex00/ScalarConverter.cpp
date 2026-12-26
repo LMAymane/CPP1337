@@ -16,7 +16,7 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj)
 
 bool isChar(const std::string& val)
 {
-    return (val.length() == 1 && std::isprint(val[0]) && !std::isdigit(val[0]));
+    return (val.length() == 1 && !std::isdigit(val[0]));
 }
 
 bool isInt(const std::string& val)
@@ -82,11 +82,11 @@ bool PseudoLiteral(const std::string& str)
 void TypeChar(bool val, char c)
 {
 	if (!val)
-		std::cout << "char: impossible" << std::endl;
-	else if (c >= 32 && c <= 126)
-		std::cout << "char: '" << c << "'" << std::endl;
+		std::cout << "char: impossible\n";
+	else if (c < 32)
+		std::cout << "char: Non displayable\n";
 	else
-		std::cout << "char: Non displayable" << std::endl;
+		std::cout << "char: '" << c << "'\n";
 }
 
 void TypeInt(bool val, int n)

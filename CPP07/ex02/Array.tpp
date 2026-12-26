@@ -1,3 +1,6 @@
+#ifndef ARRAY_TPP
+#define ARRAY_TPP
+
 template <typename T>
 Array<T>::Array() : _arr(NULL), _size(0) {}
 
@@ -56,3 +59,5 @@ template <typename T>
 unsigned int Array<T>::size() const {
 	return _size;
 }
+
+#endif

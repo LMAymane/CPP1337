@@ -7,6 +7,7 @@
 
 int main()
 {
+	std::srand(time(NULL));
     std::cout << "\n-----------------------------------------------------" << std::endl;
     std::cout << "          TEST 1: SHRUBBERY CREATION FORM" << std::endl;
     std::cout << "          (Sign: 145, Exec: 137)" << std::endl;

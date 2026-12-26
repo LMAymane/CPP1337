@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Contact.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hoox <hoox@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: aylamiri <aylamiri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/01 21:06:49 by hoox              #+#    #+#             */
-/*   Updated: 2025/12/03 17:25:31 by hoox             ###   ########.fr       */
+/*   Created: 2025/12/03 18:34:24 by aylamiri          #+#    #+#             */
+/*   Updated: 2025/12/03 18:45:20 by aylamiri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ int Contact::setPhoneNumber(std::string str)
     {
         if (!std::isdigit(str[i]))
             return 0;
-        i++;
     }
     _phoneNumber = str;
     return 1;

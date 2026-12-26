@@ -45,13 +45,13 @@ static std::vector<size_t> generateInsertionSequence(size_t pendingSize)
 
     for (size_t i = 3; i < jacob.size(); i++)
     {
-        size_t currJ = std::min(jacob[i], pendingSize);
+        size_t currJ = std::min(jacob[i], pendingSize); // 5 // 4
 
-        for (size_t j = currJ; j > last_jacob; j--)
-            sequence.push_back(j - 1);
+        for (size_t j = currJ; j > last_jacob; j--) // j = 3 j > 3
+            sequence.push_back(j - 1); // 2, 1, 3,  
 
-        last_jacob = currJ;
-        if (currJ == pendingSize)
+        last_jacob = currJ; // last_jacob = 3
+        if (currJ == pendingSize) // 3 != 4
             break;
     }
     return sequence;

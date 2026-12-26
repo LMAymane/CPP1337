@@ -10,7 +10,7 @@ ClapTrap::ClapTrap()
 }
 
 ClapTrap::~ClapTrap(){
-	std::cout << "Detructor called." << std::endl;
+	std::cout << "Destructor called." << std::endl;
 }
 
 ClapTrap::ClapTrap(std::string name)
